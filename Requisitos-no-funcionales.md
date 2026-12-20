@@ -1,0 +1,5 @@
+- **RNF-01** Todas las fechas usan la hora del servidor en zona America/Bogota.
+- **RNF-02** La interfaz funciona en celular y computador.
+- **RNF-03** El sitio se sirve por HTTPS y las contraseñas se guardan cifradas (hash).
+- **RNF-04** El sistema soporta 15 grupos resolviendo un reto al mismo tiempo, el máximo de un curso.
+- **RNF-05** Se hace copia de seguridad diaria de la base de datos durante el semestre de prueba.
