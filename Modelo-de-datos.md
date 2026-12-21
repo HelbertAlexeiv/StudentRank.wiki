@@ -145,3 +145,12 @@ erDiagram
 | INTENTO | Única resolución de un grupo en un reto de un curso. Único (grupo, reto_curso). La fecha límite se calcula. | RF-26 a 32 |
 | RESPUESTA | Respuesta a una pregunta: puntaje (corregible) y comentario del profesor en abiertas. Único (intento, pregunta). | RF-28, 33 a 36, 42, 43 |
 | RESPUESTA_ELEMENTO | Lo que el grupo escribió o marcó en cada campo y si acertó. | RF-28, 33, 42 |
+
+## Campos incorporados en la implementación actual
+
+Este complemento conserva el diagrama anterior y documenta campos añadidos posteriormente:
+
+- `CURSO.color`: color identificador que el profesor puede personalizar para distinguir sus cursos.
+- `RETO_CURSO.revision_publicada`: controla por separado, para cada actividad y curso, si los grupos pueden consultar la revisión de sus intentos. No sustituye a `ranking_publicado`, que controla la publicación de notas y posiciones.
+
+Para las reglas de edición, eliminación, reinicio de intentos y publicación, consulta [Funcionamiento actual y decisiones de uso](Funcionamiento-actual).
