@@ -6,3 +6,7 @@
 - [Reglas de ranking y nota](Reglas-de-ranking-y-nota)
 - [Modelo de datos](Modelo-de-datos)
 - [Funcionamiento actual](Funcionamiento-actual)
+
+**API**
+
+- [Endpoints de cuentas](Endpoints-de-cuentas)
