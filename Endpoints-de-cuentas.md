@@ -121,7 +121,9 @@ Editan `nombre` y `participantes`; `email` es de solo lectura. `PUT` exige ambos
 - Sin `id`: se crea.
 - Los que no aparezcan en la lista se eliminan.
 
-Cada elemento debe traer `nombres` y `apellidos`. Debe quedar al menos un participante, sin repetidos.
+Cada elemento debe traer `nombres` y `apellidos`, también en un `PATCH`. Debe quedar al menos un participante, sin repetidos.
+
+**400**: participante incompleto o repetido, o `nombre` ya usado por otro grupo (RF-03).
 
 ## Gestión de grupos (profesor)
 
@@ -155,18 +157,8 @@ Pueden cambiar `nombre`, `email`, `password` y `participantes` (con las mismas r
 
 ### `DELETE /api/grupos/{id}/`
 
-**204**: grupo eliminado. **400**: el grupo tiene intentos registrados.
+**204**: elimina el grupo, sus participantes, sus inscripciones y su cuenta de acceso; el correo queda libre. **400**: el grupo tiene intentos registrados.
 
 ```json
 ["No puedes eliminar un grupo con intentos registrados."]
 ```
-
-## Errores conocidos
-
-Comportamientos actuales que responden **500** o dejan datos inconsistentes:
-
-| Caso | Qué pasa |
-| --- | --- |
-| `PATCH` de `perfil/` o de `grupos/{id}/` con un participante sin `nombres` o sin `apellidos` | 500 en lugar de 400 |
-| `PUT` o `PATCH` de `perfil/` con el nombre de otro grupo | 500 en lugar de 400 (RF-03) |
-| `DELETE /api/grupos/{id}/` | Borra el grupo pero no su usuario: el correo sigue ocupado, la cuenta puede iniciar sesión y `GET /api/auth/me/` responde 500 |
